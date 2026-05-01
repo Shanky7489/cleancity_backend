@@ -1,0 +1,24 @@
+import { v2 as cloudinary } from 'cloudinary';
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+});
+
+export const uploadToCloudinary = async (base64Image) => {
+    try {
+        const uploadResponse = await cloudinary.uploader.upload(base64Image, {
+            folder: 'application_reports',
+        });
+        return uploadResponse.secure_url;
+    } catch (error) {
+        console.error('Cloudinary Upload Error:', error);
+        throw new Error('Failed to upload image to Cloudinary');
+    }
+};
+
+export default cloudinary;
